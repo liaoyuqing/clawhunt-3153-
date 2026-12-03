@@ -1,0 +1,26 @@
+# Copy to terraform.tfvars and adjust. terraform.tfvars is git-ignored because it
+# carries environment specific identifiers, never because it carries credentials:
+# access keys are read from ALICLOUD_ACCESS_KEY and ALICLOUD_SECRET_KEY only.
+
+region       = "cn-shanghai"
+name_prefix  = "space-dev"
+
+# Pin a concrete image version. A value containing latest is rejected by the module.
+image_id = "ubuntu_24_04_x64_20G_alibase_20250915.vhd"
+
+instance_type = "ecs.g7.large"
+app_node_count = 2
+
+# Demo key generated for this repository, replace it with your own operations key.
+ssh_public_keys = [
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPltvY6wahJGnzVphRmD/lSYySJf0fqQnU6SynHJGi8g demo-node-key",
+]
+
+data_disk_gb   = 100
+system_disk_gb = 40
+
+# 15 digit account ID that owns the stack; also used to build the role policy ARNs.
+account_id = "123456789012345"
+
+media_bucket_name = "space-dev-media"
+other_bucket_name = "space-dev-archive"

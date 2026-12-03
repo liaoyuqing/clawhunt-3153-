@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-12-03T19:27:55.302Z",
+  "terraform": "Terraform v1.17.3\non windows_amd64\n+ provider registry.terraform.io/aliyun/alicloud v2.4.0",
+  "checks": [
+    {
+      "ac": "AC2",
+      "id": "plan-no-eip-resource",
+      "item": "plan 中弹性公网 IP 资源数量",
+      "expected": "0",
+      "actual": "0",
+      "evidence": "docs/checks/plan-a.log",
+      "ok": true
+    },
+    {
+      "ac": "AC2",
+      "id": "plan-no-public-ip-config",
+      "item": "plan 中显式申请公网地址的实例数",
+      "expected": "0",
+      "actual": "0",
+      "evidence": "docs/checks/plan-a.log",
+      "ok": true
+    },
+    {
+      "ac": "AC2",
+      "id": "plan-bandwidth-out-zero",
+      "item": "plan 中每台实例 internet_max_bandwidth_out（逗号分隔）",
+      "expected": "0,0,0",
+      "actual": "0,0,0",
+      "evidence": "docs/checks/plan-a.log",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "cloud-init-rendered-bytes",
+      "item": "模板渲染出的 user_data 非空（字节数大于 0）",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "AC4",
+      "id": "plan-replace-actions",
+      "item": "image_id 变更后每台实例的计划动作顺序",
+      "expected": "create,delete",
+      "actual": "create,delete",
+      "evidence": "docs/checks/plan-b.log",
+      "ok": true
+    },
+    {
+      "ac": "AC4",
+      "id": "plan-replace-reason",
+      "item": "plan 中实例替换原因为 replace_triggered_by 的节点数",
+      "expected": "3",
+      "actual": "3",
+      "evidence": "docs/checks/plan-b.log",
+      "ok": true
+    },
+    {
+      "ac": "AC4",
+      "id": "plan-destroys-old-nodes",
+      "item": "plan 计划销毁的资源数（3 台旧实例 + 被替换的标记资源）",
+      "expected": "4",
+      "actual": "4",
+      "evidence": "docs/checks/plan-b.log",
+      "ok": true
+    },
+    {
+      "ac": "AC4",
+      "id": "plan-creates-new-nodes",
+      "item": "plan 计划新建实例数（至少等于旧实例数，先建后删）",
+      "expected": "3",
+      "actual": "3",
+      "evidence": "docs/checks/plan-b.log",
+      "ok": true
+    },
+    {
+      "ac": "AC4",
+      "id": "plan-latest-rejected-negative",
+      "item": "反向对照：image_id 使用 latest 时 plan 被拒绝",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "docs/checks/plan-latest-rejected.log",
+      "ok": true
+    }
+  ]
+}

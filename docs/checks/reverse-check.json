@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-12-03T19:27:58.800Z",
+  "scenarios": [
+    {
+      "scenario": "baseline（未改动的副本）",
+      "mutation": "无",
+      "expected": "static-audit 退出码 0",
+      "actual": "退出码 0",
+      "failed": [],
+      "verdictExpected": "green",
+      "verdictActual": "green",
+      "ok": true
+    },
+    {
+      "scenario": "rc-public-ip（开放公网 IP：实例带宽改为 100Mbps）",
+      "mutation": "已改坏",
+      "expected": "退出码非 0 且失败项包含 internet-bandwidth-out-zero",
+      "actual": "退出码 1 失败项 internet-bandwidth-out-zero",
+      "failed": [
+        "internet-bandwidth-out-zero"
+      ],
+      "verdictExpected": "red",
+      "verdictActual": "red",
+      "ok": true
+    },
+    {
+      "scenario": "rc-password-login（放开密码登录：PermitRootLogin yes / PasswordAuthentication yes / ssh_pwauth true）",
+      "mutation": "已改坏",
+      "expected": "退出码非 0 且失败项包含 sshd-root-login-disabled,sshd-password-auth-disabled,ssh-pwauth-global",
+      "actual": "退出码 1 失败项 sshd-root-login-disabled,sshd-password-auth-disabled,ssh-pwauth-global",
+      "failed": [
+        "sshd-root-login-disabled",
+        "sshd-password-auth-disabled",
+        "ssh-pwauth-global"
+      ],
+      "verdictExpected": "red",
+      "verdictActual": "red",
+      "ok": true
+    },
+    {
+      "scenario": "rc-no-encryption（去掉加密：系统盘与数据盘 encrypted = false）",
+      "mutation": "已改坏",
+      "expected": "退出码非 0 且失败项包含 system-disk-encrypted,data-disk-encrypted",
+      "actual": "退出码 1 失败项 system-disk-encrypted,data-disk-encrypted",
+      "failed": [
+        "system-disk-encrypted",
+        "data-disk-encrypted"
+      ],
+      "verdictExpected": "red",
+      "verdictActual": "red",
+      "ok": true
+    },
+    {
+      "scenario": "rc-rendered-password-login（渲染结果被改：镜像里的 sshd 允许密码登录）",
+      "mutation": "已改坏",
+      "expected": "退出码非 0 且失败项包含 rendered-password-auth",
+      "actual": "退出码 1 失败项 rendered-password-auth",
+      "failed": [
+        "rendered-password-auth"
+      ],
+      "verdictExpected": "red",
+      "verdictActual": "red",
+      "ok": true
+    }
+  ]
+}

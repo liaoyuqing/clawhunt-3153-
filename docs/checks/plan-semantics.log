@@ -1,0 +1,16 @@
+$ node tools/plan-evidence.mjs
+terraform: Terraform v1.17.3
+PASS | AC2  | plan-no-eip-resource           | plan 中弹性公网 IP 资源数量 | 期望=0 | 实测=0 | 证据=docs/checks/plan-a.log
+PASS | AC2  | plan-no-public-ip-config       | plan 中显式申请公网地址的实例数 | 期望=0 | 实测=0 | 证据=docs/checks/plan-a.log
+PASS | AC2  | plan-bandwidth-out-zero        | plan 中每台实例 internet_max_bandwidth_out（逗号分隔） | 期望=0,0,0 | 实测=0,0,0 | 证据=docs/checks/plan-a.log
+PASS | AC1  | cloud-init-rendered-bytes      | 模板渲染出的 user_data 非空（字节数大于 0） | 期望=true | 实测=true | 证据=docs/checks/cloud-init-rendered.yaml
+PASS | AC4  | plan-replace-actions           | image_id 变更后每台实例的计划动作顺序 | 期望=create,delete | 实测=create,delete | 证据=docs/checks/plan-b.log
+PASS | AC4  | plan-replace-reason            | plan 中实例替换原因为 replace_triggered_by 的节点数 | 期望=3 | 实测=3 | 证据=docs/checks/plan-b.log
+PASS | AC4  | plan-destroys-old-nodes        | plan 计划销毁的资源数（3 台旧实例 + 被替换的标记资源） | 期望=4 | 实测=4 | 证据=docs/checks/plan-b.log
+PASS | AC4  | plan-creates-new-nodes         | plan 计划新建实例数（至少等于旧实例数，先建后删） | 期望=3 | 实测=3 | 证据=docs/checks/plan-b.log
+PASS | AC4  | plan-latest-rejected-negative  | 反向对照：image_id 使用 latest 时 plan 被拒绝 | 期望=true | 实测=true | 证据=docs/checks/plan-latest-rejected.log
+
+checks=9 passed=9 failed=0
+exit_code=0
+
+[exit code: 0]

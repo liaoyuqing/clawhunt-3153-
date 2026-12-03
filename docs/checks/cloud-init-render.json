@@ -1,0 +1,168 @@
+{
+  "generatedAt": "2026-12-03T19:27:55.855Z",
+  "document": "docs/checks/cloud-init-rendered.yaml",
+  "checks": [
+    {
+      "ac": "AC1",
+      "id": "yaml-document-loads",
+      "item": "渲染结果可被 YAML 解析且为映射（键数 > 5）",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "rendered-root-login",
+      "item": "渲染后 sshd 配置 PermitRootLogin",
+      "expected": "no",
+      "actual": "no",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "rendered-password-auth",
+      "item": "渲染后 sshd 配置 PasswordAuthentication",
+      "expected": "no",
+      "actual": "no",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "rendered-ssh-pwauth",
+      "item": "渲染后全局 ssh_pwauth",
+      "expected": "false",
+      "actual": "false",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "rendered-disable-root",
+      "item": "渲染后 disable_root",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "rendered-ssh-port",
+      "item": "渲染后 sshd 监听端口",
+      "expected": "22",
+      "actual": "22",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "rendered-allow-users",
+      "item": "渲染后 sshd 允许登录的用户",
+      "expected": "deploy",
+      "actual": "deploy",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "rendered-deploy-user",
+      "item": "deploy 用户 lock_passwd 与 passwd 锁定标记",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "rendered-deploy-keys",
+      "item": "deploy 用户授权公钥数量",
+      "expected": "1",
+      "actual": "1",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "rendered-compose-plugin",
+      "item": "runcmd 安装 docker compose 插件并校验版本",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "rendered-docker-engine",
+      "item": "packages 与 runcmd 安装 docker 引擎",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "rendered-chrony",
+      "item": "runcmd 启用 chrony 并替换 timesyncd",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "rendered-journald-limit",
+      "item": "渲染后 journald SystemMaxUse",
+      "expected": "2G",
+      "actual": "2G",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "rendered-docker-log-driver",
+      "item": "渲染后 Docker 日志驱动",
+      "expected": "json-file",
+      "actual": "json-file",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "rendered-docker-log-max-size",
+      "item": "渲染后 Docker 日志单文件上限",
+      "expected": "50m",
+      "actual": "50m",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "rendered-docker-log-max-file",
+      "item": "渲染后 Docker 日志保留文件数",
+      "expected": "5",
+      "actual": "5",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "rendered-firewall-policy",
+      "item": "渲染后防火墙默认策略",
+      "expected": "drop",
+      "actual": "drop",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "rendered-firewall-ports",
+      "item": "渲染后放行的 TCP 端口",
+      "expected": "22, 8000",
+      "actual": "22, 8000",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    }
+  ]
+}

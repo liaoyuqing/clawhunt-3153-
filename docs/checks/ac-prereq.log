@@ -1,0 +1,16 @@
+Node.js 运行时版本|>= 20|v26.13.1|ok
+terraform 可执行且版本|>= 1.6.0|1.17.3|ok
+Python 3 + PyYAML（渲染结果 YAML 校验）|import yaml 成功|PyYAML 6.0.4|ok
+阿里云账号凭证（ALICLOUD_ACCESS_KEY / ALICLOUD_SECRET_KEY）|变量已设置且 sts:GetCallerIdentity 返回账号|missing（环境变量未设置，本机无云账号）|missing
+aliyun CLI|aliyun version 有输出|missing|missing
+dev 环境已 apply 的真实 ECS 节点（应用节点 2 台 + 运维节点 1 台）|terraform output 返回 3 个私网地址|missing（无 state，节点从未在云上创建）|missing
+节点可达（堡垒机或 VPN 跳板到私网 22 端口）|ssh 到应用节点成功|missing（未提供 DEV_NODE_SSH_TARGET）|missing
+节点上 cloud-init 已执行完成|/var/lib/app-node/versions.txt 存在|missing（无节点可查）|missing
+节点上 docker compose 插件可用（AC1）|docker compose version 有输出|missing（无节点可查）|missing
+节点 SSH 拒绝 root 与密码登录（AC1）|root 登录与密码登录均被拒绝|missing（无节点可查）|missing
+OSS media 桶存在|bucket 可列出|missing|missing
+OSS 反例桶存在（用于验证被拒绝）|bucket 存在但不是 media|missing|missing
+节点上可读取实例角色 STS 临时凭证（AC3）|元数据返回 AccessKeyId / SecurityToken|missing（无节点可查）|missing
+
+前置条件合计=13 ok=3 missing=10
+exit_code=1

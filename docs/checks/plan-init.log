@@ -1,0 +1,13 @@
+$ terraform init -input=false -no-color
+Initializing the backend...
+
+Initializing modules...
+
+Initializing provider plugins...
+- terraform.io/builtin/terraform is built in to Terraform
+- Reusing version 2.4.0 of aliyun/alicloud from the dependency lock file
+- Using previously-installed aliyun/alicloud v2.4.0
+
+Terraform has been successfully initialized!
+
+[exit code: 0]

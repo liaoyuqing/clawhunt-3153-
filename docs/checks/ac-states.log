@@ -1,0 +1,64 @@
+AC2|弹性公网 IP 资源数量|0|0|docs/checks/static-audit.log
+AC2|实例未设置 public_ip / allocate_public_ip|0|0|docs/checks/static-audit.log
+AC2|每台实例 internet_max_bandwidth_out|0|0|docs/checks/static-audit.log
+REQ|sg_app 入方向端口集合|22/22,8000/8000|22/22,8000/8000|modules/compute/security-group.tf
+REQ|入站与出站规则中前缀长度为 0 的网段数量|0|0|modules/compute/security-group.tf
+AC4|变量 image_id 是否带 default|false|false|modules/compute/variables.tf
+AC4|image_id 校验规则拒绝 latest|true|true|modules/compute/variables.tf
+AC4|每台实例 lifecycle 中 create_before_destroy|true|true|modules/compute/main.tf
+AC4|替换标记 terraform_data.node_revision 监听 image_id 与 user_data|true|true|modules/compute/main.tf:50
+AC4|实例 user_data 存在、由替换标记驱动且未列入 ignore_changes 的数量|2|2|modules/compute/main.tf
+REQ|系统盘 encrypted=true 且使用 cmk_data 的实例数|2|2|modules/compute/main.tf
+REQ|数据盘 encrypted=true 且绑定 kms_key_id 的实例数|2|2|modules/compute/main.tf
+AC3|实例角色信任策略仅允许 ECS 服务代入|true|true|modules/compute/ram.tf:4
+AC3|角色策略仅覆盖 media 桶与 KMS 密钥，且无通配资源|true|true|modules/compute/ram.tf:16
+AC3|实例角色挂载资源数量（应用节点 + 运维节点）|2|2|modules/compute/main.tf
+REQ|实例元数据强制 IMDSv2 的节点数|2|2|modules/compute/main.tf
+AC1|cloud-init 中 PermitRootLogin|no|no|modules/compute/templates/cloud-init.yaml.tftpl
+AC1|cloud-init 中 PasswordAuthentication|no|no|modules/compute/templates/cloud-init.yaml.tftpl
+AC1|cloud-init 顶层 ssh_pwauth|false|false|modules/compute/templates/cloud-init.yaml.tftpl
+AC1|deploy 用户禁用密码、仅密钥登录|true|true|modules/compute/templates/cloud-init.yaml.tftpl
+AC1|cloud-init 安装 docker compose 插件并校验版本|true|true|modules/compute/templates/cloud-init.yaml.tftpl
+REQ|cloud-init 启用 chrony 时间同步|true|true|modules/compute/templates/cloud-init.yaml.tftpl
+REQ|cloud-init 设置 journald 容量上限|true|true|modules/compute/templates/cloud-init.yaml.tftpl
+REQ|Docker 日志轮转 json-file + max-size + max-file|true|true|modules/compute/templates/cloud-init.yaml.tftpl
+REQ|Docker 轮转参数 max-size / max-file|50m/5|50m/5|modules/compute/variables.tf
+REQ|cloud-init 防火墙默认丢弃且仅放行 app_ports|true|true|modules/compute/templates/cloud-init.yaml.tftpl
+REQ|变量 app_port 默认值|8000|8000|modules/compute/variables.tf
+REQ|模块变量均含 description 与 type（缺失数）|0|0|modules/compute/variables.tf
+REQ|输出包含私网 IP 列表与实例角色名（缺失数）|0|0|modules/compute/outputs.tf
+REQ|配置文件中硬编码凭证数量|0|0|docs/checks/static-audit.log
+AC1|渲染后：渲染结果可被 YAML 解析且为映射（键数 > 5）|true|true|docs/checks/cloud-init-render.log
+AC1|渲染后：渲染后 sshd 配置 PermitRootLogin|no|no|docs/checks/cloud-init-render.log
+AC1|渲染后：渲染后 sshd 配置 PasswordAuthentication|no|no|docs/checks/cloud-init-render.log
+AC1|渲染后：渲染后全局 ssh_pwauth|false|false|docs/checks/cloud-init-render.log
+AC1|渲染后：渲染后 disable_root|true|true|docs/checks/cloud-init-render.log
+AC1|渲染后：渲染后 sshd 监听端口|22|22|docs/checks/cloud-init-render.log
+AC1|渲染后：渲染后 sshd 允许登录的用户|deploy|deploy|docs/checks/cloud-init-render.log
+AC1|渲染后：deploy 用户 lock_passwd 与 passwd 锁定标记|true|true|docs/checks/cloud-init-render.log
+AC1|渲染后：deploy 用户授权公钥数量|1|1|docs/checks/cloud-init-render.log
+AC1|渲染后：runcmd 安装 docker compose 插件并校验版本|true|true|docs/checks/cloud-init-render.log
+AC1|渲染后：packages 与 runcmd 安装 docker 引擎|true|true|docs/checks/cloud-init-render.log
+REQ|渲染后：runcmd 启用 chrony 并替换 timesyncd|true|true|docs/checks/cloud-init-render.log
+REQ|渲染后：渲染后 journald SystemMaxUse|2G|2G|docs/checks/cloud-init-render.log
+REQ|渲染后：渲染后 Docker 日志驱动|json-file|json-file|docs/checks/cloud-init-render.log
+REQ|渲染后：渲染后 Docker 日志单文件上限|50m|50m|docs/checks/cloud-init-render.log
+REQ|渲染后：渲染后 Docker 日志保留文件数|5|5|docs/checks/cloud-init-render.log
+REQ|渲染后：渲染后防火墙默认策略|drop|drop|docs/checks/cloud-init-render.log
+REQ|渲染后：渲染后放行的 TCP 端口|22, 8000|22, 8000|docs/checks/cloud-init-render.log
+AC2|plan：plan 中弹性公网 IP 资源数量|0|0|docs/checks/plan-a.log
+AC2|plan：plan 中显式申请公网地址的实例数|0|0|docs/checks/plan-a.log
+AC2|plan：plan 中每台实例 internet_max_bandwidth_out（逗号分隔）|0,0,0|0,0,0|docs/checks/plan-a.log
+AC1|plan：模板渲染出的 user_data 非空（字节数大于 0）|true|true|docs/checks/cloud-init-rendered.yaml
+AC4|plan：image_id 变更后每台实例的计划动作顺序|create,delete|create,delete|docs/checks/plan-b.log
+AC4|plan：plan 中实例替换原因为 replace_triggered_by 的节点数|3|3|docs/checks/plan-b.log
+AC4|plan：plan 计划销毁的资源数（3 台旧实例 + 被替换的标记资源）|4|4|docs/checks/plan-b.log
+AC4|plan：plan 计划新建实例数（至少等于旧实例数，先建后删）|3|3|docs/checks/plan-b.log
+AC4|plan：反向对照：image_id 使用 latest 时 plan 被拒绝|true|true|docs/checks/plan-latest-rejected.log
+CHECK|反向对照：baseline（未改动的副本）|green|green|docs/checks/reverse-check.log
+CHECK|反向对照：rc-public-ip（开放公网 IP：实例带宽改为 100Mbps）|red|red|docs/checks/reverse-check.log
+CHECK|反向对照：rc-password-login（放开密码登录：PermitRootLogin yes / PasswordAuthentication yes / ssh_pwauth true）|red|red|docs/checks/reverse-check.log
+CHECK|反向对照：rc-no-encryption（去掉加密：系统盘与数据盘 encrypted = false）|red|red|docs/checks/reverse-check.log
+CHECK|反向对照：rc-rendered-password-login（渲染结果被改：镜像里的 sshd 允许密码登录）|red|red|docs/checks/reverse-check.log
+AC1|真机取证状态：docker compose version 与服务加固（本机无阿里云账号）|missing|missing|docs/checks/ac-prereq.log
+AC3|真机取证状态：实例角色 STS 访问 media 桶与其他桶被拒（本机无阿里云账号）|missing|missing|docs/checks/ac-prereq.log

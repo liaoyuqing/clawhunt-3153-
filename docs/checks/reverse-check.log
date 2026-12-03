@@ -1,0 +1,11 @@
+$ node tools/reverse-check.mjs
+PASS | baseline（未改动的副本） | | 变更=无 | | 期望=static-audit 退出码 0 | | 实测=退出码 0
+PASS | rc-public-ip（开放公网 IP：实例带宽改为 100Mbps） | | 变更=已改坏 | | 期望=退出码非 0 且失败项包含 internet-bandwidth-out-zero | | 实测=退出码 1 失败项 internet-bandwidth-out-zero
+PASS | rc-password-login（放开密码登录：PermitRootLogin yes / PasswordAuthentication yes / ssh_pwauth true） | | 变更=已改坏 | | 期望=退出码非 0 且失败项包含 sshd-root-login-disabled,sshd-password-auth-disabled,ssh-pwauth-global | | 实测=退出码 1 失败项 sshd-root-login-disabled,sshd-password-auth-disabled,ssh-pwauth-global
+PASS | rc-no-encryption（去掉加密：系统盘与数据盘 encrypted = false） | | 变更=已改坏 | | 期望=退出码非 0 且失败项包含 system-disk-encrypted,data-disk-encrypted | | 实测=退出码 1 失败项 system-disk-encrypted,data-disk-encrypted
+PASS | rc-rendered-password-login（渲染结果被改：镜像里的 sshd 允许密码登录） | | 变更=已改坏 | | 期望=退出码非 0 且失败项包含 rendered-password-auth | | 实测=退出码 1 失败项 rendered-password-auth
+
+scenarios=5 passed=5 failed=0
+exit_code=0
+
+[exit code: 0]

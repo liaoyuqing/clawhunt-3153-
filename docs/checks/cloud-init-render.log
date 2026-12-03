@@ -1,0 +1,24 @@
+$ node tools/render-cloud-init.mjs
+PASS | AC1  | yaml-document-loads          | 渲染结果可被 YAML 解析且为映射（键数 > 5） | 期望=true | 实测=true | 证据=docs/checks/cloud-init-rendered.yaml
+PASS | AC1  | rendered-root-login          | 渲染后 sshd 配置 PermitRootLogin | 期望=no | 实测=no | 证据=docs/checks/cloud-init-rendered.yaml
+PASS | AC1  | rendered-password-auth       | 渲染后 sshd 配置 PasswordAuthentication | 期望=no | 实测=no | 证据=docs/checks/cloud-init-rendered.yaml
+PASS | AC1  | rendered-ssh-pwauth          | 渲染后全局 ssh_pwauth | 期望=false | 实测=false | 证据=docs/checks/cloud-init-rendered.yaml
+PASS | AC1  | rendered-disable-root        | 渲染后 disable_root | 期望=true | 实测=true | 证据=docs/checks/cloud-init-rendered.yaml
+PASS | AC1  | rendered-ssh-port            | 渲染后 sshd 监听端口 | 期望=22 | 实测=22 | 证据=docs/checks/cloud-init-rendered.yaml
+PASS | AC1  | rendered-allow-users         | 渲染后 sshd 允许登录的用户 | 期望=deploy | 实测=deploy | 证据=docs/checks/cloud-init-rendered.yaml
+PASS | AC1  | rendered-deploy-user         | deploy 用户 lock_passwd 与 passwd 锁定标记 | 期望=true | 实测=true | 证据=docs/checks/cloud-init-rendered.yaml
+PASS | AC1  | rendered-deploy-keys         | deploy 用户授权公钥数量 | 期望=1 | 实测=1 | 证据=docs/checks/cloud-init-rendered.yaml
+PASS | AC1  | rendered-compose-plugin      | runcmd 安装 docker compose 插件并校验版本 | 期望=true | 实测=true | 证据=docs/checks/cloud-init-rendered.yaml
+PASS | AC1  | rendered-docker-engine       | packages 与 runcmd 安装 docker 引擎 | 期望=true | 实测=true | 证据=docs/checks/cloud-init-rendered.yaml
+PASS | REQ  | rendered-chrony              | runcmd 启用 chrony 并替换 timesyncd | 期望=true | 实测=true | 证据=docs/checks/cloud-init-rendered.yaml
+PASS | REQ  | rendered-journald-limit      | 渲染后 journald SystemMaxUse | 期望=2G | 实测=2G | 证据=docs/checks/cloud-init-rendered.yaml
+PASS | REQ  | rendered-docker-log-driver   | 渲染后 Docker 日志驱动 | 期望=json-file | 实测=json-file | 证据=docs/checks/cloud-init-rendered.yaml
+PASS | REQ  | rendered-docker-log-max-size | 渲染后 Docker 日志单文件上限 | 期望=50m | 实测=50m | 证据=docs/checks/cloud-init-rendered.yaml
+PASS | REQ  | rendered-docker-log-max-file | 渲染后 Docker 日志保留文件数 | 期望=5 | 实测=5 | 证据=docs/checks/cloud-init-rendered.yaml
+PASS | REQ  | rendered-firewall-policy     | 渲染后防火墙默认策略 | 期望=drop | 实测=drop | 证据=docs/checks/cloud-init-rendered.yaml
+PASS | REQ  | rendered-firewall-ports      | 渲染后放行的 TCP 端口 | 期望=22, 8000 | 实测=22, 8000 | 证据=docs/checks/cloud-init-rendered.yaml
+
+checks=18 passed=18 failed=0
+exit_code=0
+
+[exit code: 0]

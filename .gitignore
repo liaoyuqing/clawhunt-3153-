@@ -1,0 +1,24 @@
+# Terraform working files
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfplan
+*.bin
+crash.log
+
+# Real variable files carry account identifiers and are never committed
+*.tfvars
+!*.tfvars.example
+
+# Keys, tokens and local environment
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.env
+.env.*
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+*.swp

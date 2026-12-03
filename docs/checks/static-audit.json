@@ -1,0 +1,275 @@
+{
+  "generatedAt": "2026-12-03T19:27:27.853Z",
+  "checks": [
+    {
+      "ac": "AC2",
+      "id": "no-eip-resource",
+      "item": "弹性公网 IP 资源数量",
+      "expected": "0",
+      "actual": "0",
+      "evidence": "docs/checks/static-audit.log",
+      "ok": true
+    },
+    {
+      "ac": "AC2",
+      "id": "no-public-ip-argument",
+      "item": "实例未设置 public_ip / allocate_public_ip",
+      "expected": "0",
+      "actual": "0",
+      "evidence": "docs/checks/static-audit.log",
+      "ok": true
+    },
+    {
+      "ac": "AC2",
+      "id": "internet-bandwidth-out-zero",
+      "item": "每台实例 internet_max_bandwidth_out",
+      "expected": "0",
+      "actual": "0",
+      "evidence": "docs/checks/static-audit.log",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "sg-ingress-ports",
+      "item": "sg_app 入方向端口集合",
+      "expected": "22/22,8000/8000",
+      "actual": "22/22,8000/8000",
+      "evidence": "modules/compute/security-group.tf",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "no-any-cidr",
+      "item": "入站与出站规则中前缀长度为 0 的网段数量",
+      "expected": "0",
+      "actual": "0",
+      "evidence": "modules/compute/security-group.tf",
+      "ok": true
+    },
+    {
+      "ac": "AC4",
+      "id": "image-id-no-default",
+      "item": "变量 image_id 是否带 default",
+      "expected": "false",
+      "actual": "false",
+      "evidence": "modules/compute/variables.tf",
+      "ok": true
+    },
+    {
+      "ac": "AC4",
+      "id": "image-id-rejects-latest",
+      "item": "image_id 校验规则拒绝 latest",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "modules/compute/variables.tf",
+      "ok": true
+    },
+    {
+      "ac": "AC4",
+      "id": "create-before-destroy",
+      "item": "每台实例 lifecycle 中 create_before_destroy",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "modules/compute/main.tf",
+      "ok": true
+    },
+    {
+      "ac": "AC4",
+      "id": "revision-marker-watches-image",
+      "item": "替换标记 terraform_data.node_revision 监听 image_id 与 user_data",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "modules/compute/main.tf:50",
+      "ok": true
+    },
+    {
+      "ac": "AC4",
+      "id": "user-data-forces-replacement",
+      "item": "实例 user_data 存在、由替换标记驱动且未列入 ignore_changes 的数量",
+      "expected": "2",
+      "actual": "2",
+      "evidence": "modules/compute/main.tf",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "system-disk-encrypted",
+      "item": "系统盘 encrypted=true 且使用 cmk_data 的实例数",
+      "expected": "2",
+      "actual": "2",
+      "evidence": "modules/compute/main.tf",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "data-disk-encrypted",
+      "item": "数据盘 encrypted=true 且绑定 kms_key_id 的实例数",
+      "expected": "2",
+      "actual": "2",
+      "evidence": "modules/compute/main.tf",
+      "ok": true
+    },
+    {
+      "ac": "AC3",
+      "id": "role-trust-ecs-only",
+      "item": "实例角色信任策略仅允许 ECS 服务代入",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "modules/compute/ram.tf:4",
+      "ok": true
+    },
+    {
+      "ac": "AC3",
+      "id": "role-policy-scope",
+      "item": "角色策略仅覆盖 media 桶与 KMS 密钥，且无通配资源",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "modules/compute/ram.tf:16",
+      "ok": true
+    },
+    {
+      "ac": "AC3",
+      "id": "role-attached-to-instances",
+      "item": "实例角色挂载资源数量（应用节点 + 运维节点）",
+      "expected": "2",
+      "actual": "2",
+      "evidence": "modules/compute/main.tf",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "metadata-imdsv2-required",
+      "item": "实例元数据强制 IMDSv2 的节点数",
+      "expected": "2",
+      "actual": "2",
+      "evidence": "modules/compute/main.tf",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "sshd-root-login-disabled",
+      "item": "cloud-init 中 PermitRootLogin",
+      "expected": "no",
+      "actual": "no",
+      "evidence": "modules/compute/templates/cloud-init.yaml.tftpl",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "sshd-password-auth-disabled",
+      "item": "cloud-init 中 PasswordAuthentication",
+      "expected": "no",
+      "actual": "no",
+      "evidence": "modules/compute/templates/cloud-init.yaml.tftpl",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "ssh-pwauth-global",
+      "item": "cloud-init 顶层 ssh_pwauth",
+      "expected": "false",
+      "actual": "false",
+      "evidence": "modules/compute/templates/cloud-init.yaml.tftpl",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "deploy-user-key-only",
+      "item": "deploy 用户禁用密码、仅密钥登录",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "modules/compute/templates/cloud-init.yaml.tftpl",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "compose-plugin-provisioned",
+      "item": "cloud-init 安装 docker compose 插件并校验版本",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "modules/compute/templates/cloud-init.yaml.tftpl",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "chrony-enabled",
+      "item": "cloud-init 启用 chrony 时间同步",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "modules/compute/templates/cloud-init.yaml.tftpl",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "journald-size-limit",
+      "item": "cloud-init 设置 journald 容量上限",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "modules/compute/templates/cloud-init.yaml.tftpl",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "docker-log-rotation",
+      "item": "Docker 日志轮转 json-file + max-size + max-file",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "modules/compute/templates/cloud-init.yaml.tftpl",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "docker-log-values",
+      "item": "Docker 轮转参数 max-size / max-file",
+      "expected": "50m/5",
+      "actual": "50m/5",
+      "evidence": "modules/compute/variables.tf",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "firewall-default-drop",
+      "item": "cloud-init 防火墙默认丢弃且仅放行 app_ports",
+      "expected": "true",
+      "actual": "true",
+      "evidence": "modules/compute/templates/cloud-init.yaml.tftpl",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "app-port-default",
+      "item": "变量 app_port 默认值",
+      "expected": "8000",
+      "actual": "8000",
+      "evidence": "modules/compute/variables.tf",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "variables-documented",
+      "item": "模块变量均含 description 与 type（缺失数）",
+      "expected": "0",
+      "actual": "0",
+      "evidence": "modules/compute/variables.tf",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "required-outputs",
+      "item": "输出包含私网 IP 列表与实例角色名（缺失数）",
+      "expected": "0",
+      "actual": "0",
+      "evidence": "modules/compute/outputs.tf",
+      "ok": true
+    },
+    {
+      "ac": "REQ",
+      "id": "no-inline-credentials",
+      "item": "配置文件中硬编码凭证数量",
+      "expected": "0",
+      "actual": "0",
+      "evidence": "docs/checks/static-audit.log",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,458 @@
+$ terraform plan -input=false -no-color -refresh=false -lock=false -out=plan-b.tfplan -var image_id=ubuntu_24_04_x64_20G_alibase_20251201.vhd
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
++/- create replacement and then destroy
+
+Terraform will perform the following actions:
+
+  # module.compute.alicloud_ecs_ram_role_attachment.app[0] will be created
+  + resource "alicloud_ecs_ram_role_attachment" "app" {
+      + id            = (known after apply)
+      + instance_id   = (known after apply)
+      + ram_role_name = "app-node-role"
+    }
+
+  # module.compute.alicloud_ecs_ram_role_attachment.app[1] will be created
+  + resource "alicloud_ecs_ram_role_attachment" "app" {
+      + id            = (known after apply)
+      + instance_id   = (known after apply)
+      + ram_role_name = "app-node-role"
+    }
+
+  # module.compute.alicloud_ecs_ram_role_attachment.ops will be created
+  + resource "alicloud_ecs_ram_role_attachment" "ops" {
+      + id            = (known after apply)
+      + instance_id   = (known after apply)
+      + ram_role_name = "app-node-role"
+    }
+
+  # module.compute.alicloud_instance.app[0] will be replaced due to changes in replace_triggered_by
++/- resource "alicloud_instance" "app" {
+      + cpu                                 = (known after apply)
+      ~ create_time                         = "2026-11-20T08:00Z" -> (known after apply)
+      + credit_specification                = (known after apply)
+      + deployment_set_group_no             = (known after apply)
+      + enable_jumbo_frame                  = (known after apply)
+      + enable_network_encryption           = (known after apply)
+      + expired_time                        = (known after apply)
+      ~ id                                  = "i-synthetica00001" -> (known after apply)
+      ~ image_id                            = "ubuntu_24_04_x64_20G_alibase_20250915.vhd" -> "ubuntu_24_04_x64_20G_alibase_20251201.vhd"
+      + instance_charge_type                = (known after apply)
+      + instance_metadata_tags              = (known after apply)
+      + internet_charge_type                = (known after apply)
+      + internet_max_bandwidth_in           = (known after apply)
+      + ipv6_address_count                  = (known after apply)
+      + ipv6_addresses                      = (known after apply)
+      + key_name                            = (known after apply)
+      + maintenance_action                  = (known after apply)
+      + memory                              = (known after apply)
+      + network_card_index                  = (known after apply)
+      + network_interface_id                = (known after apply)
+      + network_interface_traffic_mode      = (known after apply)
+      ~ os_name                             = "Ubuntu 24.04 64 bit" -> (known after apply)
+      ~ os_type                             = "linux" -> (known after apply)
+      + period                              = (known after apply)
+      + primary_ip_address                  = (known after apply)
+      ~ private_ip                          = "172.20.1.10" -> (known after apply)
+      + private_pool_options_id             = (known after apply)
+      + private_pool_options_match_criteria = (known after apply)
+      + public_ip                           = (known after apply)
+      + queue_pair_number                   = (known after apply)
+      + resource_group_id                   = (known after apply)
+      + role_name                           = (known after apply)
+      + secondary_private_ip_address_count  = (known after apply)
+      + secondary_private_ips               = (known after apply)
+      + security_enhancement_strategy       = (known after apply)
+      + security_groups                     = (known after apply)
+      + source_dest_check                   = (known after apply)
+      + spot_duration                       = (known after apply)
+      + spot_interruption_behavior          = (known after apply)
+      + spot_price_limit                    = (known after apply)
+      + spot_strategy                       = (known after apply)
+      + start_time                          = (known after apply)
+      ~ status                              = "Running" -> (known after apply)
+      + stopped_mode                        = (known after apply)
+      + system_disk_auto_snapshot_policy_id = (known after apply)
+      + system_disk_description             = (known after apply)
+      + system_disk_id                      = (known after apply)
+      + system_disk_name                    = (known after apply)
+      + system_disk_performance_level       = (known after apply)
+        tags                                = {
+            "Environment" = "plan-check"
+            "ManagedBy"   = "terraform"
+            "Module"      = "modules/compute"
+            "Node"        = "01"
+            "Purpose"     = "offline-plan"
+            "Role"        = "app"
+        }
+      + volume_tags                         = (known after apply)
+      + vpc_id                              = (known after apply)
+        # (17 unchanged attributes hidden)
+
+      ~ cpu_options (known after apply)
+
+      ~ data_disks {
+            name                 = "space-plan-check-app-01-data"
+          + performance_level    = (known after apply)
+            # (5 unchanged attributes hidden)
+        }
+
+      ~ image_options (known after apply)
+
+      ~ network_interfaces (known after apply)
+    }
+
+  # module.compute.alicloud_instance.app[1] will be replaced due to changes in replace_triggered_by
++/- resource "alicloud_instance" "app" {
+      + cpu                                 = (known after apply)
+      ~ create_time                         = "2026-11-20T08:00Z" -> (known after apply)
+      + credit_specification                = (known after apply)
+      + deployment_set_group_no             = (known after apply)
+      + enable_jumbo_frame                  = (known after apply)
+      + enable_network_encryption           = (known after apply)
+      + expired_time                        = (known after apply)
+      ~ id                                  = "i-synthetica10001" -> (known after apply)
+      ~ image_id                            = "ubuntu_24_04_x64_20G_alibase_20250915.vhd" -> "ubuntu_24_04_x64_20G_alibase_20251201.vhd"
+      + instance_charge_type                = (known after apply)
+      + instance_metadata_tags              = (known after apply)
+      + internet_charge_type                = (known after apply)
+      + internet_max_bandwidth_in           = (known after apply)
+      + ipv6_address_count                  = (known after apply)
+      + ipv6_addresses                      = (known after apply)
+      + key_name                            = (known after apply)
+      + maintenance_action                  = (known after apply)
+      + memory                              = (known after apply)
+      + network_card_index                  = (known after apply)
+      + network_interface_id                = (known after apply)
+      + network_interface_traffic_mode      = (known after apply)
+      ~ os_name                             = "Ubuntu 24.04 64 bit" -> (known after apply)
+      ~ os_type                             = "linux" -> (known after apply)
+      + period                              = (known after apply)
+      + primary_ip_address                  = (known after apply)
+      ~ private_ip                          = "172.20.1.11" -> (known after apply)
+      + private_pool_options_id             = (known after apply)
+      + private_pool_options_match_criteria = (known after apply)
+      + public_ip                           = (known after apply)
+      + queue_pair_number                   = (known after apply)
+      + resource_group_id                   = (known after apply)
+      + role_name                           = (known after apply)
+      + secondary_private_ip_address_count  = (known after apply)
+      + secondary_private_ips               = (known after apply)
+      + security_enhancement_strategy       = (known after apply)
+      + security_groups                     = (known after apply)
+      + source_dest_check                   = (known after apply)
+      + spot_duration                       = (known after apply)
+      + spot_interruption_behavior          = (known after apply)
+      + spot_price_limit                    = (known after apply)
+      + spot_strategy                       = (known after apply)
+      + start_time                          = (known after apply)
+      ~ status                              = "Running" -> (known after apply)
+      + stopped_mode                        = (known after apply)
+      + system_disk_auto_snapshot_policy_id = (known after apply)
+      + system_disk_description             = (known after apply)
+      + system_disk_id                      = (known after apply)
+      + system_disk_name                    = (known after apply)
+      + system_disk_performance_level       = (known after apply)
+        tags                                = {
+            "Environment" = "plan-check"
+            "ManagedBy"   = "terraform"
+            "Module"      = "modules/compute"
+            "Node"        = "02"
+            "Purpose"     = "offline-plan"
+            "Role"        = "app"
+        }
+      + volume_tags                         = (known after apply)
+      + vpc_id                              = (known after apply)
+        # (17 unchanged attributes hidden)
+
+      ~ cpu_options (known after apply)
+
+      ~ data_disks {
+            name                 = "space-plan-check-app-02-data"
+          + performance_level    = (known after apply)
+            # (5 unchanged attributes hidden)
+        }
+
+      ~ image_options (known after apply)
+
+      ~ network_interfaces (known after apply)
+    }
+
+  # module.compute.alicloud_instance.ops[0] will be replaced due to changes in replace_triggered_by
++/- resource "alicloud_instance" "ops" {
+      + cpu                                 = (known after apply)
+      ~ create_time                         = "2026-11-20T08:00Z" -> (known after apply)
+      + credit_specification                = (known after apply)
+      + deployment_set_group_no             = (known after apply)
+      + enable_jumbo_frame                  = (known after apply)
+      + enable_network_encryption           = (known after apply)
+      + expired_time                        = (known after apply)
+      ~ id                                  = "i-synthetico00001" -> (known after apply)
+      ~ image_id                            = "ubuntu_24_04_x64_20G_alibase_20250915.vhd" -> "ubuntu_24_04_x64_20G_alibase_20251201.vhd"
+      + instance_charge_type                = (known after apply)
+      + instance_metadata_tags              = (known after apply)
+      + internet_charge_type                = (known after apply)
+      + internet_max_bandwidth_in           = (known after apply)
+      + ipv6_address_count                  = (known after apply)
+      + ipv6_addresses                      = (known after apply)
+      + key_name                            = (known after apply)
+      + maintenance_action                  = (known after apply)
+      + memory                              = (known after apply)
+      + network_card_index                  = (known after apply)
+      + network_interface_id                = (known after apply)
+      + network_interface_traffic_mode      = (known after apply)
+      ~ os_name                             = "Ubuntu 24.04 64 bit" -> (known after apply)
+      ~ os_type                             = "linux" -> (known after apply)
+      + period                              = (known after apply)
+      + primary_ip_address                  = (known after apply)
+      ~ private_ip                          = "172.20.9.10" -> (known after apply)
+      + private_pool_options_id             = (known after apply)
+      + private_pool_options_match_criteria = (known after apply)
+      + public_ip                           = (known after apply)
+      + queue_pair_number                   = (known after apply)
+      + resource_group_id                   = (known after apply)
+      + role_name                           = (known after apply)
+      + secondary_private_ip_address_count  = (known after apply)
+      + secondary_private_ips               = (known after apply)
+      + security_enhancement_strategy       = (known after apply)
+      + security_groups                     = (known after apply)
+      + source_dest_check                   = (known after apply)
+      + spot_duration                       = (known after apply)
+      + spot_interruption_behavior          = (known after apply)
+      + spot_price_limit                    = (known after apply)
+      + spot_strategy                       = (known after apply)
+      + start_time                          = (known after apply)
+      ~ status                              = "Running" -> (known after apply)
+      + stopped_mode                        = (known after apply)
+      + system_disk_auto_snapshot_policy_id = (known after apply)
+      + system_disk_description             = (known after apply)
+      + system_disk_id                      = (known after apply)
+      + system_disk_name                    = (known after apply)
+      + system_disk_performance_level       = (known after apply)
+        tags                                = {
+            "Environment" = "plan-check"
+            "ManagedBy"   = "terraform"
+            "Module"      = "modules/compute"
+            "Node"        = "01"
+            "Purpose"     = "offline-plan"
+            "Role"        = "ops"
+        }
+      + volume_tags                         = (known after apply)
+      + vpc_id                              = (known after apply)
+        # (17 unchanged attributes hidden)
+
+      ~ cpu_options (known after apply)
+
+      ~ data_disks {
+            name                 = "space-plan-check-ops-01-data"
+          + performance_level    = (known after apply)
+            # (5 unchanged attributes hidden)
+        }
+
+      ~ image_options (known after apply)
+
+      ~ network_interfaces (known after apply)
+    }
+
+  # module.compute.alicloud_ram_policy.app will be created
+  + resource "alicloud_ram_policy" "app" {
+      + attachment_count = (known after apply)
+      + create_time      = (known after apply)
+      + default_version  = (known after apply)
+      + description      = "Least privilege policy: media bucket objects plus cmk_data decrypt."
+      + document         = (known after apply)
+      + force            = true
+      + id               = (known after apply)
+      + name             = (known after apply)
+      + policy_document  = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action   = [
+                          + "oss:GetObject",
+                          + "oss:GetObjectMeta",
+                          + "oss:PutObject",
+                          + "oss:ListObjects",
+                          + "oss:AbortMultipartUpload",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = [
+                          + "acs:oss:*:123456789012345:space-plan-check-media",
+                          + "acs:oss:*:123456789012345:space-plan-check-media/*",
+                        ]
+                    },
+                  + {
+                      + Action   = [
+                          + "kms:Decrypt",
+                          + "kms:GenerateDataKey",
+                          + "kms:DescribeKey",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = [
+                          + "acs:kms:*:123456789012345:key/key-00000000-0000-4000-8000-00000000000a",
+                        ]
+                    },
+                ]
+              + Version   = "1"
+            }
+        )
+      + policy_name      = "app-node-role-policy"
+      + type             = (known after apply)
+      + version          = "1"
+      + version_id       = (known after apply)
+
+      + statement (known after apply)
+    }
+
+  # module.compute.alicloud_ram_role.app will be created
+  + resource "alicloud_ram_role" "app" {
+      + arn                         = (known after apply)
+      + assume_role_policy_document = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = [
+                              + "ecs.aliyuncs.com",
+                            ]
+                        }
+                    },
+                ]
+              + Version   = "1"
+            }
+        )
+      + create_time                 = (known after apply)
+      + description                 = "Instance role for the application and operations nodes: media bucket and cmk_data only."
+      + document                    = (known after apply)
+      + force                       = true
+      + id                          = (known after apply)
+      + max_session_duration        = (known after apply)
+      + name                        = (known after apply)
+      + ram_users                   = (known after apply)
+      + role_id                     = (known after apply)
+      + role_name                   = "app-node-role"
+      + services                    = (known after apply)
+      + tags                        = {
+          + "Environment" = "plan-check"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "modules/compute"
+          + "Name"        = "app-node-role"
+          + "Purpose"     = "offline-plan"
+        }
+      + version                     = "1"
+    }
+
+  # module.compute.alicloud_ram_role_policy_attachment.app will be created
+  + resource "alicloud_ram_role_policy_attachment" "app" {
+      + id          = (known after apply)
+      + policy_name = "app-node-role-policy"
+      + policy_type = "Custom"
+      + role_name   = "app-node-role"
+    }
+
+  # module.compute.alicloud_security_group.app will be created
+  + resource "alicloud_security_group" "app" {
+      + create_time         = (known after apply)
+      + description         = "sg_app: SSH from the operations network and the application port from the load balancer only."
+      + id                  = (known after apply)
+      + inner_access        = (known after apply)
+      + inner_access_policy = (known after apply)
+      + name                = (known after apply)
+      + resource_group_id   = (known after apply)
+      + security_group_name = "sg_app"
+      + security_group_type = (known after apply)
+      + tags                = {
+          + "Environment" = "plan-check"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "modules/compute"
+          + "Name"        = "sg_app"
+          + "Purpose"     = "offline-plan"
+        }
+      + vpc_id              = "vpc-0000000000000000a"
+    }
+
+  # module.compute.alicloud_security_group_rule.app_ingress will be created
+  + resource "alicloud_security_group_rule" "app_ingress" {
+      + cidr_ip                = "172.20.0.0/16"
+      + description            = "Application traffic, load balancer subnet only."
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + nic_type               = "intranet"
+      + policy                 = "accept"
+      + port_range             = "8000/8000"
+      + prefix_list_id         = (known after apply)
+      + priority               = 1
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + type                   = "ingress"
+    }
+
+  # module.compute.alicloud_security_group_rule.egress_allowlist[0] will be created
+  + resource "alicloud_security_group_rule" "egress_allowlist" {
+      + cidr_ip                = "172.20.0.0/16"
+      + description            = "Allowlisted destination range for internal mirrors and cloud service endpoints."
+      + id                     = (known after apply)
+      + ip_protocol            = "all"
+      + nic_type               = "intranet"
+      + policy                 = "accept"
+      + port_range             = "-1/-1"
+      + prefix_list_id         = (known after apply)
+      + priority               = 1
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + type                   = "egress"
+    }
+
+  # module.compute.alicloud_security_group_rule.egress_allowlist[1] will be created
+  + resource "alicloud_security_group_rule" "egress_allowlist" {
+      + cidr_ip                = "100.64.0.0/10"
+      + description            = "Allowlisted destination range for internal mirrors and cloud service endpoints."
+      + id                     = (known after apply)
+      + ip_protocol            = "all"
+      + nic_type               = "intranet"
+      + policy                 = "accept"
+      + port_range             = "-1/-1"
+      + prefix_list_id         = (known after apply)
+      + priority               = 1
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + type                   = "egress"
+    }
+
+  # module.compute.alicloud_security_group_rule.ssh_ingress will be created
+  + resource "alicloud_security_group_rule" "ssh_ingress" {
+      + cidr_ip                = "172.20.0.0/16"
+      + description            = "SSH for the deploy user, operations network only."
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + nic_type               = "intranet"
+      + policy                 = "accept"
+      + port_range             = "22/22"
+      + prefix_list_id         = (known after apply)
+      + priority               = 1
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + type                   = "ingress"
+    }
+
+  # module.compute.terraform_data.node_revision must be replaced
++/- resource "terraform_data" "node_revision" {
+      ~ id               = "0d1f5b2c-0000-4000-8000-00000000a001" -> (known after apply)
+      ~ triggers_replace = "c01dc491607c292c064694cf75236f0469704ab4c451e03d28da4f3bf82a8783" -> "2479b5a2759c5ceac6ffb366a3bed727e800abc05bb378ba298e140324214c71"
+    }
+
+Plan: 15 to add, 0 to change, 4 to destroy.
+
+Changes to Outputs:
+  + app_private_ips    = [
+      + (known after apply),
+      + (known after apply),
+    ]
+  + instance_role_name = "app-node-role"
+  + public_ips         = (known after apply)
+
+[exit code: 0]
