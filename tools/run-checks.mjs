@@ -28,7 +28,7 @@ const env = { ...process.env, TF_IN_AUTOMATION: "1", NO_COLOR: "1" };
 function run(id, label, command, args, cwd) {
   const result = spawnSync(command, args, { cwd, encoding: "utf8", env, maxBuffer: 128 * 1024 * 1024 });
   const output = (result.stdout || "") + (result.stderr || "");
-  const header = "$ " + label + "\n";
+  const header = "$ " + label + "\n[generated_at: " + new Date().toISOString() + "]\n";
   fs.writeFileSync(path.join(checksDir, id + ".log"), header + output + "\n[exit code: " + result.status + "]\n");
   console.log((result.status === 0 ? "PASS" : "FAIL") + " " + id.padEnd(24) + " exit=" + result.status);
   return { id, status: result.status, output };

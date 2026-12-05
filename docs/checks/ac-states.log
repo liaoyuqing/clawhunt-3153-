@@ -19,6 +19,7 @@ AC1|cloud-init 中 PasswordAuthentication|no|no|modules/compute/templates/cloud-
 AC1|cloud-init 顶层 ssh_pwauth|false|false|modules/compute/templates/cloud-init.yaml.tftpl
 AC1|deploy 用户禁用密码、仅密钥登录|true|true|modules/compute/templates/cloud-init.yaml.tftpl
 AC1|cloud-init 安装 docker compose 插件并校验版本|true|true|modules/compute/templates/cloud-init.yaml.tftpl
+AC1|模板中除双美元加花括号之外的连续双美元符号处数（shell 里是进程号）|0|0|modules/compute/templates/cloud-init.yaml.tftpl
 REQ|cloud-init 启用 chrony 时间同步|true|true|modules/compute/templates/cloud-init.yaml.tftpl
 REQ|cloud-init 设置 journald 容量上限|true|true|modules/compute/templates/cloud-init.yaml.tftpl
 REQ|Docker 日志轮转 json-file + max-size + max-file|true|true|modules/compute/templates/cloud-init.yaml.tftpl
@@ -37,6 +38,8 @@ AC1|渲染后：渲染后 sshd 监听端口|22|22|docs/checks/cloud-init-render.
 AC1|渲染后：渲染后 sshd 允许登录的用户|deploy|deploy|docs/checks/cloud-init-render.log
 AC1|渲染后：deploy 用户 lock_passwd 与 passwd 锁定标记|true|true|docs/checks/cloud-init-render.log
 AC1|渲染后：deploy 用户授权公钥数量|1|1|docs/checks/cloud-init-render.log
+AC1|渲染后：runcmd 每一段通过 bash -n 的段数（共 6 段）|6|6|docs/checks/cloud-init-render.log
+AC1|渲染后：渲染结果中 $$ 后紧跟括号或名字的处数（shell 里是进程号，不是命令替换）|0|0|docs/checks/cloud-init-render.log
 AC1|渲染后：runcmd 安装 docker compose 插件并校验版本|true|true|docs/checks/cloud-init-render.log
 AC1|渲染后：packages 与 runcmd 安装 docker 引擎|true|true|docs/checks/cloud-init-render.log
 REQ|渲染后：runcmd 启用 chrony 并替换 timesyncd|true|true|docs/checks/cloud-init-render.log
@@ -60,5 +63,7 @@ CHECK|反向对照：rc-public-ip（开放公网 IP：实例带宽改为 100Mbps
 CHECK|反向对照：rc-password-login（放开密码登录：PermitRootLogin yes / PasswordAuthentication yes / ssh_pwauth true）|red|red|docs/checks/reverse-check.log
 CHECK|反向对照：rc-no-encryption（去掉加密：系统盘与数据盘 encrypted = false）|red|red|docs/checks/reverse-check.log
 CHECK|反向对照：rc-rendered-password-login（渲染结果被改：镜像里的 sshd 允许密码登录）|red|red|docs/checks/reverse-check.log
+CHECK|反向对照：rc-cloud-init-dollar-escape（回归：把 shell 命令替换写回双美元符号（Terraform 只还原双美元加花括号））|red|red|docs/checks/reverse-check.log
+CHECK|反向对照：rc-runcmd-syntax（渲染后的 runcmd 有语法错误： compose 版本判断少了右方括号）|red|red|docs/checks/reverse-check.log
 AC1|真机取证状态：docker compose version 与服务加固（本机无阿里云账号）|missing|missing|docs/checks/ac-prereq.log
 AC3|真机取证状态：实例角色 STS 访问 media 桶与其他桶被拒（本机无阿里云账号）|missing|missing|docs/checks/ac-prereq.log

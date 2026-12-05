@@ -3,8 +3,9 @@
 //
 // A check that never fails proves nothing. This script copies the repository three
 // times, breaks exactly one property per copy (public address, password login,
-// unencrypted disks) plus a fourth copy that breaks the rendered cloud-init document,
-// and asserts that the corresponding checker turns red and names the broken check.
+// unencrypted disks) plus copies that break the cloud-init document and put the shell
+// command substitution back to a doubled dollar, and asserts that the corresponding
+// checker turns red and names the broken check.
 // The pristine copy must stay green, otherwise the mutations prove nothing.
 //
 // Exit code: 0 when the baseline is green and every mutation is caught, 1 otherwise.
@@ -101,6 +102,35 @@ const scenarios = [
       if (!fs.existsSync(file)) return false;
       const before = fs.readFileSync(file, "utf8");
       const after = before.replace(/PasswordAuthentication no/g, "PasswordAuthentication yes");
+      fs.writeFileSync(file, after);
+      return after !== before;
+    },
+  },
+  {
+    id: "rc-cloud-init-dollar-escape",
+    name: "回归：把 shell 命令替换写回双美元符号（Terraform 只还原双美元加花括号）",
+    checker: "audit",
+    expects: ["template-dollar-escape"],
+    mutate: (dir) => {
+      const file = path.join(dir, "modules/compute/templates/cloud-init.yaml.tftpl");
+      const before = fs.readFileSync(file, "utf8");
+      // A function replacer keeps the doubled dollar literal: in a replacement string
+      // "$$" means a single "$", which would make the mutation a no-op.
+      const after = before.replace('installed="$(docker compose version --short)"', () => 'installed="$$(docker compose version --short)"');
+      fs.writeFileSync(file, after);
+      return after !== before;
+    },
+  },
+  {
+    id: "rc-runcmd-syntax",
+    name: "渲染后的 runcmd 有语法错误： compose 版本判断少了右方括号",
+    checker: "render",
+    expects: ["runcmd-shell-syntax"],
+    mutate: (dir) => {
+      const file = path.join(dir, "docs/checks/cloud-init-rendered.yaml");
+      if (!fs.existsSync(file)) return false;
+      const before = fs.readFileSync(file, "utf8");
+      const after = before.replace('if [ -z "$installed" ]; then', 'if [ -z "$installed" then');
       fs.writeFileSync(file, after);
       return after !== before;
     },

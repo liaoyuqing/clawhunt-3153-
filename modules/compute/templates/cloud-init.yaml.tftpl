@@ -165,7 +165,7 @@ runcmd:
     gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg /tmp/docker-ce.gpg
     chmod a+r /etc/apt/keyrings/docker.gpg
     cat > /etc/apt/sources.list.d/docker.list <<EOF
-    deb [arch=$$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] ${docker_mirror_url}/linux/$${ID} $${VERSION_CODENAME} stable
+    deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] ${docker_mirror_url}/linux/$${ID} $${VERSION_CODENAME} stable
     EOF
     apt-get update -y
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
@@ -175,13 +175,13 @@ runcmd:
   # The compose plugin is a hard requirement: fail provisioning when it is missing.
   - |
     set -euo pipefail
-    installed="$$(docker compose version --short)"
-    if [ -z "$$installed" ]; then
+    installed="$(docker compose version --short)"
+    if [ -z "$installed" ]; then
       echo "docker compose plugin is not installed" >&2
       exit 1
     fi
-    lowest="$$(printf '%s\n%s\n' "${docker_compose_min_version}" "$$installed" | sort -V | head -n1)"
-    if [ "$$lowest" != "${docker_compose_min_version}" ]; then
+    lowest="$(printf '%s\n%s\n' "${docker_compose_min_version}" "$installed" | sort -V | head -n1)"
+    if [ "$lowest" != "${docker_compose_min_version}" ]; then
       echo "docker compose $${installed} is older than the required ${docker_compose_min_version}" >&2
       exit 1
     fi
@@ -219,13 +219,13 @@ runcmd:
     set -euo pipefail
     {
       printf 'node_role=%s\n' "${node_role}"
-      printf 'hostname=%s\n' "$$(hostname)"
-      printf 'image_id=%s\n' "$$(cat /var/lib/app-node/../app-node/image-id 2>/dev/null || echo pinned-by-terraform)"
-      printf 'docker_engine=%s\n' "$$(docker version --format '{{.Server.Version}}')"
-      printf 'docker_compose=%s\n' "$$(docker compose version --short)"
-      printf 'chrony=%s\n' "$$(chronyc --version | head -n1)"
-      printf 'kernel=%s\n' "$$(uname -r)"
-      printf 'written_at=%s\n' "$$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+      printf 'hostname=%s\n' "$(hostname)"
+      printf 'image_id=%s\n' "$(cat /var/lib/app-node/../app-node/image-id 2>/dev/null || echo pinned-by-terraform)"
+      printf 'docker_engine=%s\n' "$(docker version --format '{{.Server.Version}}')"
+      printf 'docker_compose=%s\n' "$(docker compose version --short)"
+      printf 'chrony=%s\n' "$(chronyc --version | head -n1)"
+      printf 'kernel=%s\n' "$(uname -r)"
+      printf 'written_at=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
     } | tee /var/lib/app-node/versions.txt
 
 final_message: "app node ${hostname} is ready after $UPTIME seconds"

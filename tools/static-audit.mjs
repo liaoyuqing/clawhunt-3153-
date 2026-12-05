@@ -290,6 +290,20 @@ record("AC1", "deploy-user-key-only", "deploy 用户禁用密码、仅密钥登�
 const composeInstall = /docker-compose-plugin/.test(template) && /docker compose version/.test(template);
 record("AC1", "compose-plugin-provisioned", "cloud-init 安装 docker compose 插件并校验版本", "true", String(composeInstall), "modules/compute/templates/cloud-init.yaml.tftpl");
 
+// Terraform only collapses a doubled dollar followed by a brace back to a single
+// brace form. Every other doubled dollar is copied verbatim into the rendered
+// document, where bash reads it as the process id instead of a command substitution
+// or a variable, so a single occurrence breaks the first boot.
+const doubledDollar = template.match(/\$\$(?![{])/g) || [];
+record(
+  "AC1",
+  "template-dollar-escape",
+  "模板中除双美元加花括号之外的连续双美元符号处数（shell 里是进程号）",
+  "0",
+  String(doubledDollar.length),
+  "modules/compute/templates/cloud-init.yaml.tftpl"
+);
+
 record("REQ", "chrony-enabled", "cloud-init 启用 chrony 时间同步", "true", String(/systemctl enable chrony/.test(template) && /chronyc makestep/.test(template)), "modules/compute/templates/cloud-init.yaml.tftpl");
 record("REQ", "journald-size-limit", "cloud-init 设置 journald 容量上限", "true", String(/SystemMaxUse=\$\{journald_system_max_use\}/.test(template)), "modules/compute/templates/cloud-init.yaml.tftpl");
 
@@ -343,7 +357,8 @@ if (jsonIndex !== -1 && process.argv[jsonIndex + 1]) {
   const target = process.argv[jsonIndex + 1];
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, JSON.stringify({ generatedAt: new Date().toISOString(), checks: results }, null, 2) + "\n");
-  console.log("json=" + target);
+  const shown = path.relative(process.cwd(), path.resolve(target)).split(path.sep).join("/");
+  console.log("json=" + shown);
 }
 
 console.log("exit_code=" + (failed.length === 0 ? 0 : 1));

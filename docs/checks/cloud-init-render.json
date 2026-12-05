@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T19:27:55.855Z",
+  "generatedAt": "2026-12-05T16:46:53.717Z",
   "document": "docs/checks/cloud-init-rendered.yaml",
   "checks": [
     {
@@ -80,6 +80,24 @@
       "item": "deploy 用户授权公钥数量",
       "expected": "1",
       "actual": "1",
+      "evidence": "docs/checks/cloud-init-rendered.yaml",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "runcmd-shell-syntax",
+      "item": "runcmd 每一段通过 bash -n 的段数（共 6 段）",
+      "expected": "6",
+      "actual": "6",
+      "evidence": "docs/checks/cloud-init-render.log",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "rendered-no-double-dollar",
+      "item": "渲染结果中 $$ 后紧跟括号或名字的处数（shell 里是进程号，不是命令替换）",
+      "expected": "0",
+      "actual": "0",
       "evidence": "docs/checks/cloud-init-rendered.yaml",
       "ok": true
     },

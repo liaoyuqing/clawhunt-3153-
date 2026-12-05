@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T19:27:27.853Z",
+  "generatedAt": "2026-12-05T16:46:39.285Z",
   "checks": [
     {
       "ac": "AC2",
@@ -187,6 +187,15 @@
       "item": "cloud-init 安装 docker compose 插件并校验版本",
       "expected": "true",
       "actual": "true",
+      "evidence": "modules/compute/templates/cloud-init.yaml.tftpl",
+      "ok": true
+    },
+    {
+      "ac": "AC1",
+      "id": "template-dollar-escape",
+      "item": "模板中除双美元加花括号之外的连续双美元符号处数（shell 里是进程号）",
+      "expected": "0",
+      "actual": "0",
       "evidence": "modules/compute/templates/cloud-init.yaml.tftpl",
       "ok": true
     },

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T19:27:58.800Z",
+  "generatedAt": "2026-12-05T16:46:56.925Z",
   "scenarios": [
     {
       "scenario": "baseline（未改动的副本）",
@@ -57,6 +57,30 @@
       "actual": "退出码 1 失败项 rendered-password-auth",
       "failed": [
         "rendered-password-auth"
+      ],
+      "verdictExpected": "red",
+      "verdictActual": "red",
+      "ok": true
+    },
+    {
+      "scenario": "rc-cloud-init-dollar-escape（回归：把 shell 命令替换写回双美元符号（Terraform 只还原双美元加花括号））",
+      "mutation": "已改坏",
+      "expected": "退出码非 0 且失败项包含 template-dollar-escape",
+      "actual": "退出码 1 失败项 template-dollar-escape",
+      "failed": [
+        "template-dollar-escape"
+      ],
+      "verdictExpected": "red",
+      "verdictActual": "red",
+      "ok": true
+    },
+    {
+      "scenario": "rc-runcmd-syntax（渲染后的 runcmd 有语法错误： compose 版本判断少了右方括号）",
+      "mutation": "已改坏",
+      "expected": "退出码非 0 且失败项包含 runcmd-shell-syntax",
+      "actual": "退出码 1 失败项 runcmd-shell-syntax",
+      "failed": [
+        "runcmd-shell-syntax"
       ],
       "verdictExpected": "red",
       "verdictActual": "red",

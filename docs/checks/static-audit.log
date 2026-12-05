@@ -1,4 +1,5 @@
 $ node tools/static-audit.mjs --json docs/checks/static-audit.json
+[generated_at: 2026-12-05T16:46:39.353Z]
 PASS | AC2   | no-eip-resource                | 弹性公网 IP 资源数量 | 期望=0 | 实测=0 | 证据=docs/checks/static-audit.log
 PASS | AC2   | no-public-ip-argument          | 实例未设置 public_ip / allocate_public_ip | 期望=0 | 实测=0 | 证据=docs/checks/static-audit.log
 PASS | AC2   | internet-bandwidth-out-zero    | 每台实例 internet_max_bandwidth_out | 期望=0 | 实测=0 | 证据=docs/checks/static-audit.log
@@ -20,6 +21,7 @@ PASS | AC1   | sshd-password-auth-disabled    | cloud-init 中 PasswordAuthentic
 PASS | AC1   | ssh-pwauth-global              | cloud-init 顶层 ssh_pwauth | 期望=false | 实测=false | 证据=modules/compute/templates/cloud-init.yaml.tftpl
 PASS | AC1   | deploy-user-key-only           | deploy 用户禁用密码、仅密钥登录 | 期望=true | 实测=true | 证据=modules/compute/templates/cloud-init.yaml.tftpl
 PASS | AC1   | compose-plugin-provisioned     | cloud-init 安装 docker compose 插件并校验版本 | 期望=true | 实测=true | 证据=modules/compute/templates/cloud-init.yaml.tftpl
+PASS | AC1   | template-dollar-escape         | 模板中除双美元加花括号之外的连续双美元符号处数（shell 里是进程号） | 期望=0 | 实测=0 | 证据=modules/compute/templates/cloud-init.yaml.tftpl
 PASS | REQ   | chrony-enabled                 | cloud-init 启用 chrony 时间同步 | 期望=true | 实测=true | 证据=modules/compute/templates/cloud-init.yaml.tftpl
 PASS | REQ   | journald-size-limit            | cloud-init 设置 journald 容量上限 | 期望=true | 实测=true | 证据=modules/compute/templates/cloud-init.yaml.tftpl
 PASS | REQ   | docker-log-rotation            | Docker 日志轮转 json-file + max-size + max-file | 期望=true | 实测=true | 证据=modules/compute/templates/cloud-init.yaml.tftpl
@@ -30,8 +32,8 @@ PASS | REQ   | variables-documented           | 模块变量均含 description �
 PASS | REQ   | required-outputs               | 输出包含私网 IP 列表与实例角色名（缺失数） | 期望=0 | 实测=0 | 证据=modules/compute/outputs.tf
 PASS | REQ   | no-inline-credentials          | 配置文件中硬编码凭证数量 | 期望=0 | 实测=0 | 证据=docs/checks/static-audit.log
 
-checks=30 passed=30 failed=0
-json=E:\AI接单\Clawhunt\delivery\work\3153\repo\docs\checks\static-audit.json
+checks=31 passed=31 failed=0
+json=docs/checks/static-audit.json
 exit_code=0
 
 [exit code: 0]

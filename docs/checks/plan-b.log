@@ -442,7 +442,7 @@ Terraform will perform the following actions:
   # module.compute.terraform_data.node_revision must be replaced
 +/- resource "terraform_data" "node_revision" {
       ~ id               = "0d1f5b2c-0000-4000-8000-00000000a001" -> (known after apply)
-      ~ triggers_replace = "c01dc491607c292c064694cf75236f0469704ab4c451e03d28da4f3bf82a8783" -> "2479b5a2759c5ceac6ffb366a3bed727e800abc05bb378ba298e140324214c71"
+      ~ triggers_replace = "964961b52b138e63bc46dba6507e5ba53e26b8be13e7d45bfdf0d8a82e324217" -> "494e722d288cf0b8224350daa4049dc35f65b83e1584a3fd0104056bf62cf506"
     }
 
 Plan: 15 to add, 0 to change, 4 to destroy.

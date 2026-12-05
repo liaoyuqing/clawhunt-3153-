@@ -87,12 +87,12 @@ node tools/run-checks.mjs
 | `terraform fmt -check -recursive` | 无输出 | 0 |
 | `cd envs/dev && terraform validate` | `Success! The configuration is valid.` | 0 |
 | `cd tests/plan-semantics && terraform validate` | `Success! The configuration is valid.` | 0 |
-| `node tools/static-audit.mjs` | `checks=30 passed=30 failed=0` | 0 |
+| `node tools/static-audit.mjs` | `checks=31 passed=31 failed=0` | 0 |
 | `node tools/plan-evidence.mjs` | `checks=9 passed=9 failed=0`（需 terraform，产出真实 plan） | 0 |
-| `node tools/render-cloud-init.mjs` | `checks=18 passed=18 failed=0`（需 Python + PyYAML） | 0 |
-| `node tools/reverse-check.mjs` | `scenarios=5 passed=5 failed=0` | 0 |
+| `node tools/render-cloud-init.mjs` | `checks=20 passed=20 failed=0`（需 Python；`bash -n` 语法检查需 bash） | 0 |
+| `node tools/reverse-check.mjs` | `scenarios=7 passed=7 failed=0` | 0 |
 | `node tools/check-ac-prereq.mjs` | 13 行前置条件表，其中 10 行 `missing` | 1（本机无云账号，属预期） |
-| `node tools/run-checks.mjs` | `steps=8 failed=0` 且 `ac-states rows=64 expected_mismatch=0` | 0 |
+| `node tools/run-checks.mjs` | `steps=8 failed=0` 且 `ac-states rows=69 expected_mismatch=0` | 0 |
 
 `run-checks.mjs` 依次执行上述检查，把每一步的完整输出与退出码写进 `docs/checks/<步骤>.log`，并把机读结果汇总成 `docs/checks/ac-states.log`（每行固定 5 列：验收项|状态项|期望值|实测值|证据文件，生成器拒绝写入期望值不等于实测值的行）。
 
@@ -100,7 +100,7 @@ node tools/run-checks.mjs
 
 | 验收项 | 判定方式 | 证据 |
 | --- | --- | --- |
-| AC1 服务加固（渲染层） | 真实 plan 里的 user_data 经 YAML 解析后断言：PermitRootLogin no、PasswordAuthentication no、ssh_pwauth false、deploy 用户仅密钥、compose 插件与版本校验 | `docs/checks/cloud-init-render.log`、`docs/checks/cloud-init-rendered.yaml` |
+| AC1 服务加固（渲染层） | 真实 plan 里的 user_data 经 YAML 解析后断言：PermitRootLogin no、PasswordAuthentication no、ssh_pwauth false、deploy 用户仅密钥、compose 插件与版本校验；`runcmd` 每段过 `bash -n`，且渲染结果不得再出现 `$$(`/`$$名字` 形式的双美元命令替换残留 | `docs/checks/cloud-init-render.log`、`docs/checks/cloud-init-rendered.yaml` |
 | AC1 真机证据 | **未取得**：本机无阿里云账号，无法创建 dev 节点，因此没有 `docker compose version` 的真机输出与登录拒绝截图 | `docs/checks/ac-prereq.log` 标 `missing`，补录步骤见 `docs/ac-validation-guide.md` |
 | AC2 节点无公网 IP | 离线 `terraform plan`（真实 plan 文件）+ 结构断言：无 EIP 资源、无 public_ip/allocate_public_ip、每台实例 `internet_max_bandwidth_out = 0` | `docs/checks/plan-a.log`、`docs/checks/static-audit.log` |
 | AC3 实例角色最小权限 | 静态断言：信任策略只允许 `ecs.aliyuncs.com` 代入、策略只覆盖 media 桶与 cmk_data、无通配资源 | `docs/checks/static-audit.log` |

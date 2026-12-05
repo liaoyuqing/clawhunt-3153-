@@ -80,6 +80,60 @@ record("AC1", "rendered-deploy-user", "deploy 用户 lock_passwd 与 passwd 锁�
 record("AC1", "rendered-deploy-keys", "deploy 用户授权公钥数量", "1", String(deployKeys), "docs/checks/cloud-init-rendered.yaml");
 
 const runcmdText = runcmd.map((entry) => (Array.isArray(entry) ? entry.join(" ") : String(entry))).join("\n");
+
+// --------------------------------------------------- runcmd shell syntax (bash -n)
+// The assertions above only look for words in the document, which is why a
+// shell-level mistake like a doubled dollar used to pass unnoticed: Terraform only
+// collapses the doubled form that is followed by a brace, so any other doubled dollar
+// survives into the node, where bash reads it as the process id. Parse every runcmd
+// block with `bash -n` and refuse a document that still carries a doubled dollar.
+function resolveBash() {
+  if (process.env.BASH_BIN) return process.env.BASH_BIN;
+  const candidates = ["bash", "bash.exe"];
+  const execPath = spawnSync("git", ["--exec-path"], { encoding: "utf8" });
+  if (execPath.status === 0 && execPath.stdout) {
+    const gitRoot = path.resolve(execPath.stdout.trim(), "..", "..", "..");
+    candidates.push(path.join(gitRoot, "bin", "bash.exe"), path.join(gitRoot, "usr", "bin", "bash.exe"));
+  }
+  candidates.push("/bin/bash", "/usr/bin/bash", "C:\\Program Files\\Git\\bin\\bash.exe", "C:\\Program Files\\Git\\usr\\bin\\bash.exe");
+  for (const candidate of candidates) {
+    const probe = spawnSync(candidate, ["-n"], { input: "true\n", encoding: "utf8" });
+    if (probe.status === 0) return candidate;
+  }
+  return null;
+}
+
+const bash = resolveBash();
+const syntaxBad = [];
+runcmd.forEach((entry, index) => {
+  const script = Array.isArray(entry) ? entry.join("\n") : String(entry);
+  if (!script.trim() || !bash) return;
+  const parsed = spawnSync(bash, ["-n"], { input: script, encoding: "utf8" });
+  if (parsed.status !== 0) {
+    syntaxBad.push(index + 1);
+    console.log("bash -n 第 " + (index + 1) + " 段失败: " + String(parsed.stderr || "").trim().split("\n")[0]);
+  }
+});
+record(
+  "AC1",
+  "runcmd-shell-syntax",
+  "runcmd 每一段通过 bash -n 的段数（共 " + runcmd.length + " 段）",
+  String(runcmd.length),
+  bash ? String(runcmd.length - syntaxBad.length) : "bash-not-found",
+  "docs/checks/cloud-init-render.log"
+);
+
+const renderedText = fs.readFileSync(yamlPath, "utf8");
+const doubledDollar = renderedText.match(/\$\$(?=[(A-Za-z_])/g) || [];
+record(
+  "AC1",
+  "rendered-no-double-dollar",
+  "渲染结果中 $$ 后紧跟括号或名字的处数（shell 里是进程号，不是命令替换）",
+  "0",
+  String(doubledDollar.length),
+  "docs/checks/cloud-init-rendered.yaml"
+);
+
 record("AC1", "rendered-compose-plugin", "runcmd 安装 docker compose 插件并校验版本", "true", String(/docker-compose-plugin/.test(runcmdText) && /docker compose version/.test(runcmdText)), "docs/checks/cloud-init-rendered.yaml");
 record("AC1", "rendered-docker-engine", "packages 与 runcmd 安装 docker 引擎", "true", String(/docker-ce/.test(runcmdText) && packages.includes("chrony")), "docs/checks/cloud-init-rendered.yaml");
 
