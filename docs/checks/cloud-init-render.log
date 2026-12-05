@@ -1,5 +1,5 @@
 $ node tools/render-cloud-init.mjs
-[generated_at: 2026-12-05T16:46:53.788Z]
+[generated_at: 2026-12-05T16:52:06.886Z]
 PASS | AC1  | yaml-document-loads          | 渲染结果可被 YAML 解析且为映射（键数 > 5） | 期望=true | 实测=true | 证据=docs/checks/cloud-init-rendered.yaml
 PASS | AC1  | rendered-root-login          | 渲染后 sshd 配置 PermitRootLogin | 期望=no | 实测=no | 证据=docs/checks/cloud-init-rendered.yaml
 PASS | AC1  | rendered-password-auth       | 渲染后 sshd 配置 PasswordAuthentication | 期望=no | 实测=no | 证据=docs/checks/cloud-init-rendered.yaml

@@ -1,5 +1,5 @@
 $ node tools/plan-evidence.mjs
-[generated_at: 2026-12-05T16:46:52.653Z]
+[generated_at: 2026-12-05T16:52:05.733Z]
 terraform: Terraform v1.17.3
 PASS | AC2  | plan-no-eip-resource           | plan 中弹性公网 IP 资源数量 | 期望=0 | 实测=0 | 证据=docs/checks/plan-a.log
 PASS | AC2  | plan-no-public-ip-config       | plan 中显式申请公网地址的实例数 | 期望=0 | 实测=0 | 证据=docs/checks/plan-a.log

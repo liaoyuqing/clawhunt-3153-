@@ -95,7 +95,10 @@ function resolveBash() {
     const gitRoot = path.resolve(execPath.stdout.trim(), "..", "..", "..");
     candidates.push(path.join(gitRoot, "bin", "bash.exe"), path.join(gitRoot, "usr", "bin", "bash.exe"));
   }
-  candidates.push("/bin/bash", "/usr/bin/bash", "C:\\Program Files\\Git\\bin\\bash.exe", "C:\\Program Files\\Git\\usr\\bin\\bash.exe");
+  for (const base of [process.env.ProgramFiles, process.env["ProgramFiles(x86)"]]) {
+    if (base) candidates.push(path.join(base, "Git", "bin", "bash.exe"), path.join(base, "Git", "usr", "bin", "bash.exe"));
+  }
+  candidates.push("/bin/bash", "/usr/bin/bash");
   for (const candidate of candidates) {
     const probe = spawnSync(candidate, ["-n"], { input: "true\n", encoding: "utf8" });
     if (probe.status === 0) return candidate;

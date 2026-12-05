@@ -1,5 +1,5 @@
 $ node tools/static-audit.mjs --json docs/checks/static-audit.json
-[generated_at: 2026-12-05T16:46:39.353Z]
+[generated_at: 2026-12-05T16:51:50.616Z]
 PASS | AC2   | no-eip-resource                | 弹性公网 IP 资源数量 | 期望=0 | 实测=0 | 证据=docs/checks/static-audit.log
 PASS | AC2   | no-public-ip-argument          | 实例未设置 public_ip / allocate_public_ip | 期望=0 | 实测=0 | 证据=docs/checks/static-audit.log
 PASS | AC2   | internet-bandwidth-out-zero    | 每台实例 internet_max_bandwidth_out | 期望=0 | 实测=0 | 证据=docs/checks/static-audit.log
